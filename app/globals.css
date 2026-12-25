@@ -194,15 +194,15 @@ html[data-theme="dark"] .logo-on-light {
 
 /* Nội dung bài lấy từ WordPress */
 .blog-content {
-  font-size: 1.125rem;
-  line-height: 1.72;
+  font-size: 1.0625rem;
+  line-height: 1.75;
   overflow-wrap: break-word;
 }
 
-@media (min-width: 640px) {
-  .blog-content {
-    font-size: 1.1875rem;
-  }
+/* Đoạn mở đầu; một số bài được plugin bọc trong #wtr-content. */
+.blog-content > p:first-of-type,
+.blog-content > #wtr-content > p:first-of-type {
+  font-size: 1.1875rem;
 }
 
 /* Một số bài dán kèm style font riêng; luôn dùng Inter. */
@@ -216,24 +216,35 @@ html[data-theme="dark"] .logo-on-light {
 }
 
 .blog-content :where(p, ul, ol, blockquote, pre, figure) {
-  margin-bottom: 1.15em;
+  margin-bottom: 1.2em;
 }
 
 .blog-content :where(h2, h3, h4) {
   color: var(--heading);
   font-weight: 700;
   letter-spacing: -0.022em;
-  line-height: 1.28;
-  margin: 1.75em 0 0.55em;
+  line-height: 1.25;
+  margin: 1.6em 0 0.85em;
   scroll-margin-top: 96px;
 }
 
 .blog-content :where(h2) {
   font-size: 1.625rem;
+  margin: 1.5em 0 0.65em;
 }
 
 .blog-content :where(h3) {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .blog-content :where(h2) {
+    font-size: 1.875rem;
+  }
+
+  .blog-content :where(h3) {
+    font-size: 1.375rem;
+  }
 }
 
 .blog-content :where(h4) {
@@ -256,7 +267,7 @@ html[data-theme="dark"] .logo-on-light {
 }
 
 .blog-content :where(li) {
-  margin-bottom: 0.6em;
+  margin-bottom: 0.4em;
 }
 
 .blog-content :where(a) {
@@ -287,8 +298,8 @@ html[data-theme="dark"] .logo-on-light {
 
 .blog-content :where(table) {
   display: block;
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   margin: 1.5em 0;
   overflow-x: auto;
   width: 100% !important;
@@ -306,7 +317,7 @@ html[data-theme="dark"] .logo-on-light {
 .blog-content :where(th) {
   border-bottom-color: var(--heading);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.84375rem;
   font-weight: 600;
 }
 
@@ -314,7 +325,7 @@ html[data-theme="dark"] .logo-on-light {
 .blog-content :where(.key-takeaways) {
   background: var(--surface-elevated);
   border-radius: 0.875rem;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
   margin-bottom: 2.25rem;
   padding: 1.625rem 1.75rem 0.5rem;

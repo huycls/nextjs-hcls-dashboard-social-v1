@@ -54,14 +54,14 @@ export function NotFoundView() {
           />
         )}
         <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-          Trang bạn tìm kiếm không tồn tại
-          <br /> hoặc đã được di chuyển.
+          The page you are looking for does not exist
+          <br /> or has been moved.
         </p>
 
         <Link
           href="/"
           className="mt-8 inline-flex h-11 items-center rounded-xl bg-primary px-6 text-sm font-medium text-background transition hover:bg-primary-hover">
-          Về trang chủ
+          Back to home
         </Link>
       </div>
     </div>

@@ -1,55 +1,18 @@
 import type { Metadata } from "next";
-import { ArticlesTemplate } from "@/components/templates/articles";
-import {
-  parseArticlesCategoryParam,
-  parseArticlesPageParam,
-} from "@/lib/wp/article-routes";
-import {
-  getSnapshotArticlesPageForNumber,
-  getSnapshotArticleCategories,
-  getSnapshotRelatedArticles,
-} from "@/lib/wp/articles-snapshot";
-// import { articleCategories } from "@/lib/wp/articles";
-// import {
-//   getArticlesPageForNumber,
-//   getRelatedArticles,
-// } from "@/lib/wp/articles";
+import { BlogIndexTemplate } from "@/components/templates/blog-index";
+import { BLOG_DESCRIPTION } from "@/lib/blog/config";
+import { parseBlogQuery, type RawSearchParams } from "@/lib/blog/routes";
 
 export const metadata: Metadata = {
-  title: "Bài viết — Avispark",
-  description: "Tin tức và hướng dẫn mới nhất từ Avispark.",
+  title: "Blog — Avispark",
+  description: BLOG_DESCRIPTION,
 };
 
-export const revalidate = 300;
-
-type ArticlesPageProps = {
-  searchParams: Promise<{
-    category?: string;
-    page?: string;
-  }>;
-};
-
+/** Chỉ dùng khi bật dịch vụ; khi tắt, next.config.ts chuyển /articles về trang chủ. */
 export default async function ArticlesPage({
   searchParams,
-}: ArticlesPageProps) {
-  const params = await searchParams;
-  const categorySlug = parseArticlesCategoryParam(params.category);
-  const page = parseArticlesPageParam(params.page);
-
-  // const [pageData, sidebarArticles] = await Promise.all([
-  //   getArticlesPageForNumber(page, categorySlug),
-  //   getRelatedArticles({ limit: 5 }),
-  // ]);
-
-  const pageData = getSnapshotArticlesPageForNumber(page, categorySlug);
-  const sidebarArticles = getSnapshotRelatedArticles({ limit: 5 });
-  const categories = getSnapshotArticleCategories();
-
-  return (
-    <ArticlesTemplate
-      pageData={pageData}
-      categories={categories}
-      sidebarArticles={sidebarArticles}
-    />
-  );
+}: {
+  searchParams: Promise<RawSearchParams>;
+}) {
+  return <BlogIndexTemplate query={parseBlogQuery(await searchParams)} />;
 }

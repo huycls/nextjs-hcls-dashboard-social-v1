@@ -108,3 +108,24 @@ export function BlogLeadCard({ article }: { article: Article }) {
     </Link>
   );
 }
+
+export function BlogCompactCard({ article }: { article: Article }) {
+  return (
+    <Link
+      href={buildArticleHref(article.slug)}
+      className="group flex items-start gap-3.5">
+      <CardImage
+        article={article}
+        className="aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-lg"
+        sizes="80px"
+      />
+      <h3
+        className={cn(
+          titleClassName,
+          "line-clamp-3 text-sm font-semibold leading-snug",
+        )}>
+        {article.title}
+      </h3>
+    </Link>
+  );
+}

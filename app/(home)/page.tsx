@@ -7,8 +7,19 @@ import { FaqSection } from "@/components/organisms/FaqSection";
 import { PricingSection } from "@/components/organisms/PricingSection";
 import { TestimonialsSection } from "@/components/organisms/TestimonialSection";
 import { TrustedBySection } from "@/components/organisms/TrustedBySection";
+import { BlogIndexTemplate } from "@/components/templates/blog-index";
+import { parseBlogQuery, type RawSearchParams } from "@/lib/blog/routes";
+import { SERVICES_ENABLED } from "@/lib/site-config";
 
-export default function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<RawSearchParams>;
+}) {
+  if (!SERVICES_ENABLED) {
+    return <BlogIndexTemplate query={parseBlogQuery(await searchParams)} />;
+  }
+
   return (
     <>
       <HeroSection />

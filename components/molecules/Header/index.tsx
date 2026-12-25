@@ -271,7 +271,7 @@ export function HomeNavbar() {
           className="flex items-center">
           {/* <BrandLogo className="h-5 w-5 shrink-0" /> */}
           <img
-            src="/assets/favicon.co"
+            src="/logo.png"
             alt="Avispark"
             className={`h-16 w-16 shrink-0  ${isDark ? "mix-blend-luminosity" : "mix-blend-hard-light"}`}
           />

@@ -4,21 +4,24 @@ import { cookies } from "next/headers";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeHeadScript } from "@/components/theme/theme-script";
 import { getThemeFromCookie, THEME_STORAGE_KEY } from "@/lib/theme";
+import { SERVICES_ENABLED } from "@/lib/site-config";
 import "./globals.css";
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   variable: "--font-inter",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Avispark",
-  description: "Nền tảng tự động hóa quy trình làm việc",
+  description: SERVICES_ENABLED
+    ? "Nền tảng tự động hóa quy trình làm việc"
+    : "AI and technology news",
   icons: {
-    icon: "/assets/favicon.co",
-    shortcut: "/assets/favicon.co",
-    apple: "/assets/favicon.co",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
   },
 };
 
@@ -32,7 +35,7 @@ export default async function RootLayout({
 
   return (
     <html
-      lang="vi"
+      lang={SERVICES_ENABLED ? "vi" : "en"}
       className={`${inter.variable} ${inter.className} h-full antialiased ${theme}`}
       data-theme={theme}
       suppressHydrationWarning>

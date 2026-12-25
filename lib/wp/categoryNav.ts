@@ -3,7 +3,7 @@
  */
 export const WP_CATEGORY_NAV = [
   { slug: "tin-tuc-ai", label: "AI" },
-  { slug: "tin-tuc-cong-nghe", label: "Công nghệ" },
+  { slug: "tin-tuc-cong-nghe", label: "Technology" },
 ] as const;
 
 export type WpCategorySlug = (typeof WP_CATEGORY_NAV)[number]["slug"];
